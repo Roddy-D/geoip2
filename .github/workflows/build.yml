@@ -58,8 +58,8 @@ jobs:
           ls
       - name: Fetch Data
         run: |
-          curl -L "https://www.ip2location.com/download/?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DB1LITECSV" -o DB1LITECSVIPV4.zip
-          curl -L "https://www.ip2location.com/download/?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DB1LITECSVIPV6" -o DB1LITECSVIPV6.zip
+          curl -L "https://www.ip2location.com/download?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DB1LITECSV" -o DB1LITECSVIPV4.zip
+          curl -L "https://www.ip2location.com/download?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DB1LITECSVIPV6" -o DB1LITECSVIPV6.zip
 
           # curl -L "https://file.uhsea.com/2405/e03f86b07e17965de1a5c4de8f4e8d28Q5.zip" -o DB1LITECSVIPV4.zip
           # curl -L "https://file.uhsea.com/2405/786b046512c71cc9809500ff15e355cfOC.zip" -o DB1LITECSVIPV6.zip
@@ -70,8 +70,8 @@ jobs:
           ./ip2convert csv2mmdb -t country -i IP2LOCATION-LITE-DB1.IPV4.CSV -o IP2LOCATION-LITE-DB1.IPV4.mmdb
           ./ip2convert csv2mmdb -t country -i IP2LOCATION-LITE-DB1.IPV6.CSV -o IP2LOCATION-LITE-DB1.IPV6.mmdb
 
-          curl -L "https://www.ip2location.com/download/?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DBASNLITECSV" -o DBASNLITEIPV4.zip
-          curl -L "https://www.ip2location.com/download/?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DBASNLITECSVIPV6" -o DBASNLITEIPV6.zip
+          curl -L "https://www.ip2location.com/download?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DBASNLITECSV" -o DBASNLITEIPV4.zip
+          curl -L "https://www.ip2location.com/download?token=${{ secrets.IP2LOCATION_DOWNLOAD_TOKEN }}&file=DBASNLITECSVIPV6" -o DBASNLITEIPV6.zip
 
           for f in DBASNLITEIPV4.zip DBASNLITEIPV6.zip; do
             if ! unzip -tq "$f" > /dev/null 2>&1; then
